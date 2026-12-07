@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabaseClient";
+// import { supabase } from "@/lib/supabaseClient";
+import { getSupabase } from "@/lib/supabaseClient";
 import { useAuthStore } from "@/store/authStore";
 import Link from "next/link";
 import { Eye, EyeOff, Lock, Mail } from "lucide-react";
@@ -66,7 +67,7 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
-
+  const supabase = getSupabase();
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-12 transition-colors">
       <div className="w-full max-w-[400px]">

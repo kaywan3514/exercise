@@ -17,7 +17,8 @@ import { useAuthStore } from "@/store/authStore";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { ThemeToggle } from "./ThemeToggle";
 import { useEffect } from "react";
-import { supabase } from "@/lib/supabaseClient";
+// import { supabase } from "@/lib/supabaseClient";
+import { getSupabase } from "@/lib/supabaseClient";
 export default function Header() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
@@ -55,7 +56,7 @@ export default function Header() {
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMobileMenuOpen]);
-
+  const supabase = getSupabase();
   return (
     <header className="w-full relative">
       <div className="bg-black text-white text-[10px] md:text-sm py-2 px-2 md:px-4 text-center relative flex items-center justify-center w-full">

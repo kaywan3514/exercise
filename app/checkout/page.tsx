@@ -3,7 +3,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCartStore } from "@/store/cartStore";
 import { useAuthStore } from "@/store/authStore";
-import { supabase } from "@/lib/supabaseClient";
+// import { supabase } from "@/lib/supabaseClient";
+import { getSupabase } from "@/lib/supabaseClient";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -22,7 +23,7 @@ export default function CheckoutPage() {
   const discountAmount = subtotal * 0.2;
   const deliveryFee = 15;
   const total = subtotal - discountAmount + deliveryFee;
-
+  const supabase = getSupabase();
   if (items.length === 0) {
     return (
       <div className="max-w-[1240px] mx-auto px-4 py-20 text-center flex flex-col items-center">

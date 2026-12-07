@@ -2,10 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shopco-ecommerce",
   "main": ".open-next/worker.js",
-  "compatibility_date": "2024-03-20",
+  "compatibility_date": "2025-05-05",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "workers_dev": true,
-  "preview_urls": false,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
@@ -15,6 +13,26 @@
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_v6a6Xn8DeWBG0o2nahL4YA_lTWbQVvm",
   },
 }
+
+// --------------------------------------------------------
+
+// {
+//   "$schema": "node_modules/wrangler/config-schema.json",
+//   "name": "shopco-ecommerce",
+//   "main": ".open-next/worker.js",
+//   "compatibility_date": "2024-03-20",
+//   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+//   "workers_dev": true,
+//   "preview_urls": false,
+//   "assets": {
+//     "directory": ".open-next/assets",
+//     "binding": "ASSETS",
+//   },
+//   "vars": {
+//     "NEXT_PUBLIC_SUPABASE_URL": "https://ulpqewjinnwnfexuwkxm.supabase.co",
+//     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_v6a6Xn8DeWBG0o2nahL4YA_lTWbQVvm",
+//   },
+// }
 
 // ----------------------------------
 // {

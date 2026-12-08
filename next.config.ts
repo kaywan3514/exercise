@@ -15,6 +15,7 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
+  output:"standalone",
   images: {
     unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "cdn.dummyjson.com" }],

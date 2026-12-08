@@ -1,12 +1,13 @@
 import type { NextConfig } from "next";
 import withPWAInit from "@ducanh2912/next-pwa";
-import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+// import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-initOpenNextCloudflareForDev();
+// initOpenNextCloudflareForDev();
 
 const withPWA = withPWAInit({
   dest: "public",
-  disable: process.env.NODE_ENV === "development",
+  // disable: process.env.NODE_ENV === "development",
+disable:true,
   register: true,
   workboxOptions: {
     skipWaiting: true,
@@ -15,7 +16,7 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
-  output:"standalone",
+  output: "standalone",
   images: {
     unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "cdn.dummyjson.com" }],

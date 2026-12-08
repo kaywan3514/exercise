@@ -8,6 +8,15 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS",
   },
+
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true, // 👈 این خط را اضافه کنید
+    "html_handling": "none",
+    "not_found_handling": "none",
+  },
+
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://ulpqewjinnwnfexuwkxm.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_v6a6Xn8DeWBG0o2nahL4YA_lTWbQVvm",

@@ -1,15 +1,20 @@
 import type { NextConfig } from "next";
 import withPWAInit from "@ducanh2912/next-pwa";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
 initOpenNextCloudflareForDev();
+
 const withPWA = withPWAInit({
   dest: "public",
   disable: process.env.NODE_ENV === "development",
-  // disable: true,
   register: true,
+  cacheOnFrontEndNav: true,
+  aggressiveFrontEndNavCaching: true,
+  reloadOnOnline: true,
   workboxOptions: {
-    skipWaiting: true,
-    clientsClaim: true,
+    disableDevLogs: true,
+    skipWaiting: true, // 👈 این خط را به داخل اینجا منتقل کردم
+    clientsClaim: true, // 👈 این خط را هم به داخل اینجا منتقل کردم
   },
 });
 
@@ -23,9 +28,52 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  turbopack: {},
 };
 
 export default withPWA(nextConfig);
+
+// *--------------------------------------------------------------
+// import type { NextConfig } from "next";
+// import withPWAInit from "@ducanh2912/next-pwa";
+// import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+// initOpenNextCloudflareForDev();
+// const withPWA = withPWAInit({
+//   dest: "public",
+//   disable: process.env.NODE_ENV === "development",
+//   // disable: true,
+//   register: true,
+//   workboxOptions: {
+//     skipWaiting: true,
+//     clientsClaim: true,
+//   },
+// });
+// ! اصلاحیه withPWA:
+// const withPWA = withPWAInit({
+//   dest: "public",
+//   disable: process.env.NODE_ENV === "development",
+//   register: true,
+//   skipWaiting: true,
+//   // 👇 اضافه کردن این گزینه‌ها برای سازگاری با OpenNext
+//   cacheOnFrontEndNav: true,
+//   aggressiveFrontEndNavCaching: true,
+//   reloadOnOnline: true,
+//   workboxOptions: {
+//     disableDevLogs: true,
+//   },
+// });
+// const nextConfig: NextConfig = {
+//   images: {
+//     unoptimized: true,
+//     remotePatterns: [
+//       {
+//         protocol: "https",
+//         hostname: "cdn.dummyjson.com",
+//       },
+//     ],
+//   },
+//   turbopack: {},
+// };
+
+// export default withPWA(nextConfig);
 
 // ----------------------------------------------------------------------

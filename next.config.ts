@@ -8,29 +8,56 @@ const withPWA = withPWAInit({
   dest: "public",
   disable: process.env.NODE_ENV === "development",
   register: true,
-  cacheOnFrontEndNav: true,
-  aggressiveFrontEndNavCaching: true,
-  reloadOnOnline: true,
   workboxOptions: {
-    disableDevLogs: true,
-    skipWaiting: true, // 👈 این خط را به داخل اینجا منتقل کردم
-    clientsClaim: true, // 👈 این خط را هم به داخل اینجا منتقل کردم
+    skipWaiting: true,
+    clientsClaim: true,
   },
 });
 
 const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.dummyjson.com",
-      },
-    ],
+    remotePatterns: [{ protocol: "https", hostname: "cdn.dummyjson.com" }],
   },
+  turbopack: {},
 };
 
 export default withPWA(nextConfig);
+
+// !--------------------------------------
+// import type { NextConfig } from "next";
+// import withPWAInit from "@ducanh2912/next-pwa";
+// import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+// initOpenNextCloudflareForDev();
+
+// const withPWA = withPWAInit({
+//   dest: "public",
+//   disable: process.env.NODE_ENV === "development",
+//   register: true,
+//   cacheOnFrontEndNav: true,
+//   aggressiveFrontEndNavCaching: true,
+//   reloadOnOnline: true,
+//   workboxOptions: {
+//     disableDevLogs: true,
+//     skipWaiting: true, // 👈 این خط را به داخل اینجا منتقل کردم
+//     clientsClaim: true, // 👈 این خط را هم به داخل اینجا منتقل کردم
+//   },
+// });
+
+// const nextConfig: NextConfig = {
+//   images: {
+//     unoptimized: true,
+//     remotePatterns: [
+//       {
+//         protocol: "https",
+//         hostname: "cdn.dummyjson.com",
+//       },
+//     ],
+//   },
+// };
+
+// export default withPWA(nextConfig);
 
 // *--------------------------------------------------------------
 // import type { NextConfig } from "next";

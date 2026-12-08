@@ -8,11 +8,10 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS",
   },
-
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
-    "run_worker_first": true, // 👈 این خط را اضافه کنید
+    "run_worker_first": true,
     "html_handling": "none",
     "not_found_handling": "none",
   },
@@ -24,7 +23,14 @@
 }
 
 // --------------------------------------------------------
-
+// "assets": {
+//   "directory": ".open-next/assets",
+//   "binding": "ASSETS",
+//   "run_worker_first": true, // 👈 این خط را اضافه کنید
+//   "html_handling": "none",
+//   "not_found_handling": "none",
+// },
+// ----------------------
 // {
 //   "$schema": "node_modules/wrangler/config-schema.json",
 //   "name": "shopco-ecommerce",

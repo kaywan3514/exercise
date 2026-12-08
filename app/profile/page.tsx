@@ -28,7 +28,7 @@ export default function ProfilePage() {
   const { user, isAuthenticated, logout } = useAuthStore();
   const [orders, setOrders] = useState<DBOrder[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-
+  const supabase = getSupabase();
   useEffect(() => {
     if (!isAuthenticated) {
       router.push("/login");
@@ -74,7 +74,6 @@ export default function ProfilePage() {
         return <Clock size={16} />;
     }
   };
-  const supabase = getSupabase();
   return (
     <div className="max-w-[1240px] mx-auto px-4 md:px-0 py-10 min-h-[70vh]">
       <h1 className="text-3xl md:text-[40px] font-black uppercase mb-8 text-black dark:text-white">

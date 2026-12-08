@@ -23,7 +23,7 @@ export default function Header() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+ const supabase = getSupabase();
   const { items, openCart } = useCartStore((state) => state);
   const totalItems = items.reduce((total, item) => total + item.quantity, 0);
   const wishlistItems = useWishlistStore((state) => state.items);
@@ -56,7 +56,6 @@ export default function Header() {
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMobileMenuOpen]);
-  const supabase = getSupabase();
   return (
     <header className="w-full relative">
       <div className="bg-black text-white text-[10px] md:text-sm py-2 px-2 md:px-4 text-center relative flex items-center justify-center w-full">

@@ -15,7 +15,7 @@ export default function CheckoutPage() {
   const { items, clearCart } = useCartStore();
   const { user } = useAuthStore();
   const [isProcessing, setIsProcessing] = useState(false);
-
+  const supabase = getSupabase();
   const subtotal = items.reduce(
     (acc, item) => acc + item.price * item.quantity,
     0,
@@ -23,7 +23,6 @@ export default function CheckoutPage() {
   const discountAmount = subtotal * 0.2;
   const deliveryFee = 15;
   const total = subtotal - discountAmount + deliveryFee;
-  const supabase = getSupabase();
   if (items.length === 0) {
     return (
       <div className="max-w-[1240px] mx-auto px-4 py-20 text-center flex flex-col items-center">

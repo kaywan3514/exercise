@@ -18,7 +18,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const supabase = getSupabase();
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -67,7 +67,6 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
-  const supabase = getSupabase();
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-12 transition-colors">
       <div className="w-full max-w-[400px]">

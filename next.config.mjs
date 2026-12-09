@@ -1,8 +1,7 @@
-
 import withSerwistInit from "@serwist/next";
-import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+// import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-initOpenNextCloudflareForDev();
+// initOpenNextCloudflareForDev();
 
 const withSerwist = withSerwistInit({
   swSrc: "app/sw.ts",
@@ -20,10 +19,7 @@ const nextConfig = {
 
 export default withSerwist(nextConfig);
 
-
-
-
-// !!!!!! ----------------------------- .ts 
+// !!!!!! ----------------------------- .ts
 // import type { NextConfig } from "next";
 // import withPWAInit from "@ducanh2912/next-pwa";
 // // import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";

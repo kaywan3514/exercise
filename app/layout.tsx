@@ -8,6 +8,7 @@ import NextTopLoader from "nextjs-toploader";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import MiniCart from "@/components/MiniCart";
 import { Hydration } from "@/components/Hydration";
+import ServiceWorkerRegister from "./sw-register";
 const inter = Inter({ subsets: ["latin"] });
 
 // ! کامل کردن متا دیتا برای ایفون ::
@@ -43,6 +44,7 @@ export default function RootLayout({
       <body
         className={`${inter.className} bg-white dark:bg-[#0A0A0A] text-black dark:text-white antialiased overflow-x-hidden transition-colors duration-300`}
       >
+        <ServiceWorkerRegister />
         <Hydration />
         <ThemeProvider
           attribute="class"

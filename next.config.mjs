@@ -1,14 +1,3 @@
-import withSerwistInit from "@serwist/next";
-// import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
-
-// initOpenNextCloudflareForDev();
-
-const withSerwist = withSerwistInit({
-  swSrc: "app/sw.ts",
-  swDest: "public/sw.js",
-  disable: process.env.NODE_ENV === "development",
-});
-
 const nextConfig = {
   images: {
     unoptimized: true,
@@ -17,7 +6,30 @@ const nextConfig = {
   turbopack: {},
 };
 
-export default withSerwist(nextConfig);
+export default nextConfig;
+
+// ----------------------------------------------
+// import withSerwistInit from "@serwist/next";
+// // import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+// // initOpenNextCloudflareForDev();
+
+// const withSerwist = withSerwistInit({
+//   swSrc: "app/sw.ts",
+//   swDest: "public/sw.js",
+//   // disable: process.env.NODE_ENV === "development",
+//   disable:true
+// });
+
+// const nextConfig = {
+//   images: {
+//     unoptimized: true,
+//     remotePatterns: [{ protocol: "https", hostname: "cdn.dummyjson.com" }],
+//   },
+//   turbopack: {},
+// };
+
+// export default withSerwist(nextConfig);
 
 // !!!!!! ----------------------------- .ts
 // import type { NextConfig } from "next";

@@ -23,7 +23,7 @@ export default function Header() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
- const supabase = getSupabase();
+  const supabase = getSupabase();
   const { items, openCart } = useCartStore((state) => state);
   const totalItems = items.reduce((total, item) => total + item.quantity, 0);
   const wishlistItems = useWishlistStore((state) => state.items);
@@ -185,23 +185,36 @@ export default function Header() {
         </div>
       </div>
 
-      <div
-        className={`fixed inset-0 bg-black/50 z-[90] transition-opacity duration-300 md:hidden ${isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"}} onClick={() => setIsMobileMenuOpen(false)`}
-      ></div>
+      {/* <div
+        className={`fixed inset-0 bg-black/50 z-[90] transition-opacity duration-300 md:hidden ${isMobileMenuOpen ? "opacity-100 visible pointer-events-auto" : "opacity-0 invisible"}} onClick={() => setIsMobileMenuOpen(false)`}
+      ></div> */}
+      {isMobileMenuOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-[90] md:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        ></div>
+      )}
       <div
         className={`fixed top-0 left-0 h-full w-[280px] bg-white dark:bg-[#0A0A0A] z-[100] shadow-2xl transform transition-transform duration-300 ease-in-out md:hidden flex flex-col ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
+        {/* //! منو همبرگری :: */}
         <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-gray-800">
           <span className="text-2xl font-black tracking-tighter text-black dark:text-white">
             SHOP.CO
           </span>
-
-          <button
+          {/* <button
             onClick={() => setIsMobileMenuOpen(true)}
             className="md:hidden text-black dark:text-white p-1 -ml-1"
             aria-label="Open menu"
           >
             <Menu size={24} />
+          </button> */}
+          <button
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="md:hidden text-black dark:text-white p-1 -ml-1"
+            aria-label="Close menu"
+          >
+            <X size={24} />
           </button>
         </div>
         <nav className="flex flex-col p-5 gap-6 text-lg font-medium mt-2 text-black dark:text-white">

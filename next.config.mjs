@@ -1,22 +1,16 @@
-import type { NextConfig } from "next";
-import withPWAInit from "@ducanh2912/next-pwa";
-// import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-// initOpenNextCloudflareForDev();
+import withSerwistInit from "@serwist/next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-const withPWA = withPWAInit({
-  dest: "public",
+initOpenNextCloudflareForDev();
+
+const withSerwist = withSerwistInit({
+  swSrc: "app/sw.ts",
+  swDest: "public/sw.js",
   disable: process.env.NODE_ENV === "development",
-// disable:true,
-  register: true,
-  workboxOptions: {
-    skipWaiting: true,
-    clientsClaim: true,
-  },
 });
 
-const nextConfig: NextConfig = {
-  output: "standalone",
+const nextConfig = {
   images: {
     unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "cdn.dummyjson.com" }],
@@ -24,7 +18,39 @@ const nextConfig: NextConfig = {
   turbopack: {},
 };
 
-export default withPWA(nextConfig);
+export default withSerwist(nextConfig);
+
+
+
+
+// !!!!!! ----------------------------- .ts 
+// import type { NextConfig } from "next";
+// import withPWAInit from "@ducanh2912/next-pwa";
+// // import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+// // initOpenNextCloudflareForDev();
+
+// const withPWA = withPWAInit({
+//   dest: "public",
+//   disable: process.env.NODE_ENV === "development",
+// // disable:true,
+//   register: true,
+//   workboxOptions: {
+//     skipWaiting: true,
+//     clientsClaim: true,
+//   },
+// });
+
+// const nextConfig: NextConfig = {
+//   output: "standalone",
+//   images: {
+//     unoptimized: true,
+//     remotePatterns: [{ protocol: "https", hostname: "cdn.dummyjson.com" }],
+//   },
+//   turbopack: {},
+// };
+
+// export default withPWA(nextConfig);
 
 // !--------------------------------------
 // import type { NextConfig } from "next";

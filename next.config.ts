@@ -1,13 +1,13 @@
 import type { NextConfig } from "next";
 import withPWAInit from "@ducanh2912/next-pwa";
-// import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-// initOpenNextCloudflareForDev();
+initOpenNextCloudflareForDev();
 
 const withPWA = withPWAInit({
   dest: "public",
-  // disable: process.env.NODE_ENV === "development",
-disable:true,
+  disable: process.env.NODE_ENV === "development",
+// disable:true,
   register: true,
   workboxOptions: {
     skipWaiting: true,

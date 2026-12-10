@@ -6,7 +6,8 @@ A fully responsive, modern e-commerce application built with Next.js 15, TypeScr
 
 ## 🔗 Live Demo
 
-👉 [View Live Project](https://shopo-ecommerce.kaywanmaleki3514.workers.dev)
+👉 [View Live Project]("https://shopo-ecommerce.kaywanmaleki3514.workers.dev")
+👉 [View Live Project]("shop-web-test-xi8-shop-app-exercise.runflare.cloud")
 
 ## ✨ Key Features
 
